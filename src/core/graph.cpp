@@ -1,5 +1,4 @@
 #include "cgraph/graph.h"
-#include "cgraph/iterator.h"
 #include "internal.hpp"
 #include <queue>
 
@@ -36,7 +35,8 @@ void clear() {
 }
 
 static GeomId get_new_id() {
-  const GeomId id = cgraph_add_vertex(&intl.graph);
+  GeomId id;
+  cgraph_add_vertex(&intl.graph, &id);
   if (id >= intl.nodes.size()) intl.nodes.resize(intl.graph.vert.capacity);
   return id;
 }
@@ -59,8 +59,9 @@ static bool link_inputs(const GeomId id, const GeomSize input_size,
                         const GeomId *inputs, float *input_values) {
   bool valid = true;
   for (GeomSize i = input_size; i--;) {
+    GeomId eid;
     const GeomId input_id = inputs[i];
-    cgraph_add_edge(&intl.graph, input_id, id);
+    cgraph_add_edge(&intl.graph, &eid, input_id, id);
 
     GraphNode &node = intl.nodes[input_id];
     input_values[i] = node.value;
@@ -87,8 +88,9 @@ GeomId add_constraint(const GeomSize input_size, const GeomId *inputs,
   }
 
   for (GeomSize i = output_size; i--;) {
+    GeomId eid;
     const GeomId output_id = outputs[i];
-    cgraph_add_edge(&intl.graph, node_id, output_id);
+    cgraph_add_edge(&intl.graph, &eid, node_id, output_id);
 
     GraphNode &out_node = intl.nodes[output_id];
     out_node.value = output_values[i];

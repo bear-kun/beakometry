@@ -4,8 +4,8 @@
 
 using namespace app;
 
-constexpr int WINDOW_WIDTH = 1600;
-constexpr int WINDOW_HEIGHT = 1000;
+constexpr int WINDOW_WIDTH = 1000;
+constexpr int WINDOW_HEIGHT = 800;
 
 int main() {
   rl::init_window(WINDOW_WIDTH, WINDOW_HEIGHT, "ggb");
