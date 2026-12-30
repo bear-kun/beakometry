@@ -10,13 +10,9 @@ static struct {
   std::vector<std::unique_ptr<Command>> stack;
 } manager;
 
-void init() {
-  manager.stack.resize(STACK_CAPACITY);
-}
+void init() { manager.stack.resize(STACK_CAPACITY); }
 
-void cleanup() {
-  manager.stack.clear();
-}
+void cleanup() { manager.stack.clear(); }
 
 void push(std::unique_ptr<Command> &&cmd) {
   if (manager.top == STACK_CAPACITY) {
@@ -92,8 +88,8 @@ Delete::~Delete() {
   }
 }
 
-Move::Move(const geom::Handle point, const Vec2 from, const Vec2 to) : point(point), from(from),
-  to(to) {
+Move::Move(const geom::Handle point, const Vec2 from, const Vec2 to)
+    : point(point), from(from), to(to) {
   redo();
 }
 
@@ -107,4 +103,4 @@ void Move::undo() {
   geom::update_all();
 }
 
-}
+} // namespace app::command

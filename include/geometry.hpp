@@ -1,39 +1,25 @@
 #ifndef BEAKOMETRY_GEOMETRY_HPP
 #define BEAKOMETRY_GEOMETRY_HPP
 
-#include "types.h"
 #include "raylib.hpp"
-
 #include <array>
 #include <string>
 #include <vector>
 
+using GeomInt = std::int32_t;
+using GeomId = GeomInt;
+using GeomSize = std::uint32_t;
+enum GeomType { UNKNOWN = 0, POINT = 1, LINE = 2, CIRCLE = 4, ANY = 7 };
+
 using Vec2 = rl::Vector2;
 
 namespace geom {
-static Vec2 operator+(const Vec2 &lhs, const Vec2 &rhs) {
-  return {lhs.x + rhs.x, lhs.y + rhs.y};
-}
-
-static Vec2 operator+(const Vec2 &lhs, const float rhs) {
-  return {lhs.x + rhs, lhs.y + rhs};
-}
-
-static Vec2 operator-(const Vec2 &lhs, const Vec2 &rhs) {
-  return {lhs.x - rhs.x, lhs.y - rhs.y};
-}
-
-static Vec2 operator-(const Vec2 &lhs, const float rhs) {
-  return {lhs.x - rhs, lhs.y - rhs};
-}
-
-static Vec2 operator*(const Vec2 &lhs, const float rhs) {
-  return {lhs.x * rhs, lhs.y * rhs};
-}
-
-static Vec2 operator/(const Vec2 &lhs, const float rhs) {
-  return {lhs.x / rhs, lhs.y / rhs};
-}
+static Vec2 operator+(const Vec2 &lhs, const Vec2 &rhs) { return {lhs.x + rhs.x, lhs.y + rhs.y}; }
+static Vec2 operator+(const Vec2 &lhs, const float rhs) { return {lhs.x + rhs, lhs.y + rhs}; }
+static Vec2 operator-(const Vec2 &lhs, const Vec2 &rhs) { return {lhs.x - rhs.x, lhs.y - rhs.y}; }
+static Vec2 operator-(const Vec2 &lhs, const float rhs) { return {lhs.x - rhs, lhs.y - rhs}; }
+static Vec2 operator*(const Vec2 &lhs, const float rhs) { return {lhs.x * rhs, lhs.y * rhs}; }
+static Vec2 operator/(const Vec2 &lhs, const float rhs) { return {lhs.x / rhs, lhs.y / rhs}; }
 
 class Transform {
 public:
@@ -56,8 +42,7 @@ class Handle {
 public:
   Handle() = default;
 
-  explicit Handle(const GeomId id) : id(id) {
-  }
+  explicit Handle(const GeomId id) : id(id) {}
 
   GeomId get_id() const { return id; }
   bool valid() const { return id != -1; }
@@ -94,13 +79,13 @@ public:
 
   void update();
 
-  bool hovered(Vec2 pos) const;
+  bool is_hovered(Vec2 pos) const;
 
   void draw() const;
 
   void draw_name() const;
 
-  bool visible() const { return active && valid; }
+  bool is_active() const { return active && valid; }
 
   void activate();
 
@@ -152,6 +137,6 @@ Handle circumcircle(Handle pt1, Handle pt2, Handle pt3);
 std::array<Handle, 2> intersection(Handle ln_or_cr1, Handle ln_or_cr2);
 
 void move(Handle pt, Vec2 to);
-}
+} // namespace geom
 
-#endif //BEAKOMETRY_GEOMETRY_HPP
+#endif // BEAKOMETRY_GEOMETRY_HPP

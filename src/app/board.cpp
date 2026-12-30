@@ -1,6 +1,5 @@
 #include "board.hpp"
 #include "command.hpp"
-#include "geometry.hpp"
 
 namespace app::board {
 static struct {
@@ -84,21 +83,13 @@ void draw() {
   const float fps = 1.f / rl::get_frame_time();
   std::string fps_str = std::string("FPS: ") + std::to_string(fps);
   fps_str.resize(10);
-  rl::draw_text(fps_str.c_str(),
-                static_cast<int>(board.window.x + board.window.width) - 120,
-                static_cast<int>(board.window.y + board.window.height) - 20,
-                20, rl::BLACK);
+  rl::draw_text(fps_str.c_str(), static_cast<int>(board.window.x + board.window.width) - 120,
+                static_cast<int>(board.window.y + board.window.height) - 20, 20, rl::BLACK);
 }
 
-void set_control(Control &ctrl) {
-  board.control = &ctrl;
-}
+void set_control(Control &ctrl) { board.control = &ctrl; }
 
-Vec2 xform_to_world(const Vec2 pos) {
-  return board.xform.inv(pos);
-}
+Vec2 xform_to_world(const Vec2 pos) { return board.xform.inv(pos); }
 
-geom::Handle get_hovered_object() {
-  return board.hovered_object;
-}
-}
+geom::Handle get_hovered_object() { return board.hovered_object; }
+} // namespace app::board

@@ -171,7 +171,6 @@ static bool get_inputs(const GeomId id, float *inputs) {
 
 void change_value(const GeomSize count, const GeomId *ids, const float *values) {
   std::queue<GeomId> queue = {};
-  CGraph &graph = intl.graph;
 
   for (GeomSize i = 0; i < count; i++) {
     GraphNode &node = intl.nodes[ids[i]];

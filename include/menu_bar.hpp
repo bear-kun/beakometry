@@ -1,8 +1,8 @@
 #ifndef BEAKOMETRY_MENU_BAR_HPP
 #define BEAKOMETRY_MENU_BAR_HPP
 
-#include <string>
 #include <memory>
+#include <string>
 
 namespace app::menu_bar {
 class MenuItem {
@@ -21,7 +21,6 @@ void draw();
 using MenuItemPtr = std::unique_ptr<MenuItem>;
 MenuItemPtr item_save();
 MenuItemPtr item_load();
+} // namespace app::menu_bar
 
-}
-
-#endif //BEAKOMETRY_MENU_BAR_HPP
+#endif // BEAKOMETRY_MENU_BAR_HPP

@@ -4,11 +4,11 @@
 
 using namespace app;
 
-constexpr int WINDOW_WIDTH = 1000;
-constexpr int WINDOW_HEIGHT = 800;
+constexpr int WINDOW_WIDTH = 1200;
+constexpr int WINDOW_HEIGHT = 900;
 
 int main() {
-  rl::init_window(WINDOW_WIDTH, WINDOW_HEIGHT, "ggb");
+  rl::init_window(WINDOW_WIDTH, WINDOW_HEIGHT, "beakometry");
   rl::set_target_fps(60);
   rl::set_exit_key(0);
 

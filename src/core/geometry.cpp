@@ -98,13 +98,13 @@ void update_all() {
 
 Handle get_hovered_object(const Vec2 pos) {
   for (const Handle handle : intl.active.points) {
-    if (handle->hovered(pos)) return handle;
+    if (handle->is_hovered(pos)) return handle;
   }
   for (const Handle handle : intl.active.lines) {
-    if (handle->hovered(pos)) return handle;
+    if (handle->is_hovered(pos)) return handle;
   }
   for (const Handle handle : intl.active.circles) {
-    if (handle->hovered(pos)) return handle;
+    if (handle->is_hovered(pos)) return handle;
   }
   return {};
 }
@@ -165,7 +165,7 @@ void Geometry::init(const GeomId id_, const GeomType type_, const GeomId *args,
                     const GeomId define, const GeomId soln_id) {
   type = type_;
   handle = Handle(id_);
-  color = type_ == POINT ? rl::DARKBLUE : rl::GRAY;
+  color = type_ == POINT ? rl::DARK_BLUE : rl::GRAY;
   get_default_name(name, type_);
 
   data.define = define;
@@ -298,8 +298,8 @@ static float dist(const Vec2 &p, const Vec2 &q) {
   return sqrtf(dx * dx + dy * dy);
 }
 
-bool Geometry::hovered(const Vec2 pos) const {
-  if (!visible()) return false;
+bool Geometry::is_hovered(const Vec2 pos) const {
+  if (!is_active()) return false;
 
   switch (type) {
   case POINT:
@@ -312,7 +312,7 @@ bool Geometry::hovered(const Vec2 pos) const {
 }
 
 void Geometry::draw() const {
-  if (!visible()) return;
+  if (!is_active()) return;
 
   switch (type) {
   case POINT: {
@@ -349,7 +349,7 @@ void Geometry::draw() const {
 
 void Geometry::draw_name() const {
   static const rl::Font font = rl::get_font_default();
-  if (!visible()) return;
+  if (!is_active()) return;
   rl::draw_text_ex(font, name.c_str(), name_pos, 20, 1, selected ? selected_color : color);
 }
 }

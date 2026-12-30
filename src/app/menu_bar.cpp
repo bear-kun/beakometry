@@ -1,6 +1,5 @@
-#include "geometry.hpp"
-#include "raylib.hpp"
 #include "menu_bar.hpp"
+#include "geometry.hpp"
 #include <array>
 
 namespace app::menu_bar {
@@ -8,9 +7,7 @@ using ItemInit = MenuItemPtr (*)();
 
 static constexpr int MENU_ITEM_COUNT = 2;
 static constexpr int MENU_ITEM_WIDTH = 80;
-static constexpr std::array<ItemInit, MENU_ITEM_COUNT> item_init = {
-    item_load, item_save
-};
+static constexpr std::array<ItemInit, MENU_ITEM_COUNT> item_init = {item_load, item_save};
 
 static struct {
   rl::Rectangle window{};
@@ -59,4 +56,4 @@ void draw() {
     middle_x += MENU_ITEM_WIDTH;
   }
 }
-}
+} // namespace app::menu_bar

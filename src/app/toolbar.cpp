@@ -9,10 +9,9 @@ static constexpr int TOOL_ICON_SIZE = 32;
 static constexpr int TOOL_ICON_BORDER_X = 4;
 static constexpr int TOOL_ICON_BORDER_Y = 4;
 static constexpr std::array<ToolInit, TOOL_COUNT> tool_init = {
-    tool_move, tool_point, tool_line, tool_circle,
-    tool_midpoint, tool_perpendicular, tool_parallel, tool_angle_bisector,
-    tool_tangent, tool_circumcircle, tool_intersection, tool_delete
-};
+    tool_move,     tool_point,         tool_line,         tool_circle,
+    tool_midpoint, tool_perpendicular, tool_parallel,     tool_angle_bisector,
+    tool_tangent,  tool_circumcircle,  tool_intersection, tool_delete};
 
 static struct {
   rl::Rectangle window{};
@@ -51,7 +50,7 @@ void listen() {
 }
 
 void draw() {
-  static constexpr rl::Color bkg_color = rl::DARKGRAY;
+  static constexpr rl::Color bkg_color = rl::DARK_GRAY;
 
   rl::draw_rectangle_rec(toolbar.window, bkg_color);
 
@@ -68,4 +67,4 @@ void draw() {
                   30, rl::GREEN);
   }
 }
-}
+} // namespace app::toolbar
