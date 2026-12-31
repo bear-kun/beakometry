@@ -1,18 +1,22 @@
 #ifndef BEAKOMETRY_TOOLBAR_HPP
 #define BEAKOMETRY_TOOLBAR_HPP
 
-
 #include "board.hpp"
 #include <memory>
 #include <string>
 
 namespace app::toolbar {
+static constexpr int TOOL_COUNT = 12;
+static constexpr int TOOL_ICON_SIZE = 32;
+
 class GeomTool : public board::Control {
 public:
+  rl::Texture icon;
   std::string usage;
 
-  virtual void reset() {
-  }
+  ~GeomTool() override { rl::unload_texture(icon); }
+
+  virtual void reset() {}
 };
 
 void init(int x, int y, int w, int h);
@@ -33,6 +37,6 @@ ToolPtr tool_parallel();
 ToolPtr tool_perpendicular();
 ToolPtr tool_point();
 ToolPtr tool_tangent();
-}
+} // namespace app::toolbar
 
 #endif // BEAKOMETRY_TOOLBAR_HPP

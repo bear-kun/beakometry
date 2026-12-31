@@ -8,9 +8,7 @@ static constexpr int object_arg_count[] = {0, 4, 5, 0, 3};
 
 class IDManager {
 public:
-  void init(const int size_) {
-    indices.resize(size_);
-  }
+  void init(const int size_) { indices.resize(size_); }
 
   GeomId alloc() {
     if (size == indices.size()) indices.resize(size * 2);
@@ -29,9 +27,7 @@ public:
     }
   }
 
-  void clear() {
-    range = size = 0;
-  }
+  void clear() { range = size = 0; }
 
 private:
   int range = 0, size = 0;
@@ -109,9 +105,7 @@ Handle get_hovered_object(const Vec2 pos) {
   return {};
 }
 
-void set_xform(const Transform &xform) {
-  intl.xform = &xform;
-}
+void set_xform(const Transform &xform) { intl.xform = &xform; }
 
 Vec2 Transform::forth(const Vec2 &v) const {
   const auto [sx, sy] = v * scale;
@@ -126,9 +120,8 @@ Vec2 Transform::forth(const Vec2 &v) const {
 Vec2 Transform::inv(const Vec2 &v) const {
   const auto [tx, ty] = v - translate;
   const float cross = rotate[0][0] * rotate[1][1] - rotate[0][1] * rotate[1][0];
-  const Vec2 rotated = {
-      (rotate[1][1] * tx - rotate[0][1] * ty) / cross,
-      (-rotate[1][0] * tx + rotate[0][0] * ty) / cross};
+  const Vec2 rotated = {(rotate[1][1] * tx - rotate[0][1] * ty) / cross,
+                        (-rotate[1][0] * tx + rotate[0][0] * ty) / cross};
   const Vec2 scaled = rotated / scale;
   return scaled;
 }
@@ -161,8 +154,8 @@ static void get_default_name(std::string &name, const GeomType type) {
   }
 }
 
-void Geometry::init(const GeomId id_, const GeomType type_, const GeomId *args,
-                    const GeomId define, const GeomId soln_id) {
+void Geometry::init(const GeomId id_, const GeomType type_, const GeomId *args, const GeomId define,
+                    const GeomId soln_id) {
   type = type_;
   handle = Handle(id_);
   color = type_ == POINT ? rl::DARK_BLUE : rl::GRAY;
@@ -352,4 +345,4 @@ void Geometry::draw_name() const {
   if (!is_active()) return;
   rl::draw_text_ex(font, name.c_str(), name_pos, 20, 1, selected ? selected_color : color);
 }
-}
+} // namespace geom

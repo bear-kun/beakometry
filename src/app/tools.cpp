@@ -40,7 +40,13 @@ class AngleBisector final : public GeomTool {
   geom::Handle first;
 
 public:
-  AngleBisector() { usage = "angle bisector: select two lines"; }
+  AngleBisector() {
+    usage = "angle bisector: select two lines";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -60,7 +66,19 @@ class Circle final : public GeomTool {
   geom::Handle center;
 
 public:
-  Circle() { usage = "circle: select center point, then point on circle"; }
+  Circle() {
+    usage = "circle: select center point, then point on circle";
+
+    rl::Image image = GenImageColor(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    constexpr int center_xy = TOOL_ICON_SIZE / 2;
+    constexpr int radius = TOOL_ICON_SIZE * 3 / 8;
+    rl::image_draw_circle(&image, center_xy, center_xy, radius + 1, rl::GRAY);
+    rl::image_draw_circle(&image, center_xy, center_xy, radius - 1, rl::WHITE);
+    rl::image_draw_circle(&image, center_xy, center_xy, 3, rl::BLACK);
+    rl::image_draw_circle(&image, center_xy + radius, center_xy, 3, rl::BLACK);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(center); }
 
@@ -79,7 +97,13 @@ class Circumcircle final : public GeomTool {
   geom::Handle first, second;
 
 public:
-  Circumcircle() { usage = "circumcircle: select three points"; }
+  Circumcircle() {
+    usage = "circumcircle: select three points";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override {
     reset_handle(first);
@@ -105,7 +129,13 @@ public:
 
 class Delete final : public GeomTool {
 public:
-  Delete() { usage = "delete: select object to delete"; }
+  Delete() {
+    usage = "delete: select object to delete";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void click(Vec2) override {
     const geom::Handle handle = board::get_hovered_object();
@@ -120,7 +150,13 @@ class Intersection final : public GeomTool {
   geom::Handle first;
 
 public:
-  Intersection() { usage = "intersection point: select two lines, circles or both"; }
+  Intersection() {
+    usage = "intersection point: select two lines, circles or both";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -140,7 +176,13 @@ class Line final : public GeomTool {
   geom::Handle first;
 
 public:
-  Line() { usage = "line: select two points or positions"; }
+  Line() {
+    usage = "line: select two points or positions";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -159,7 +201,13 @@ class Midpoint final : public GeomTool {
   geom::Handle first;
 
 public:
-  Midpoint() { usage = "midpoint: select two points"; }
+  Midpoint() {
+    usage = "midpoint: select two points";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -179,7 +227,13 @@ class Move final : public GeomTool {
   geom::Handle object;
 
 public:
-  Move() { usage = "move: drag or select object"; }
+  Move() {
+    usage = "move: drag or select object";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(object); }
 
@@ -215,7 +269,13 @@ class Parallel final : public GeomTool {
   geom::Handle first;
 
 public:
-  Parallel() { usage = "parallel line: select line and point"; }
+  Parallel() {
+    usage = "parallel line: select line and point";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -243,7 +303,13 @@ class Perpendicular final : public GeomTool {
   geom::Handle first;
 
 public:
-  Perpendicular() { usage = "perpendicular line: select line and point"; }
+  Perpendicular() {
+    usage = "perpendicular line: select line and point";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 
@@ -269,7 +335,13 @@ public:
 
 class Point final : public GeomTool {
 public:
-  Point() { usage = "point: select position"; }
+  Point() {
+    usage = "point: select position";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void click(const Vec2 pos) override {
     const geom::Handle handle = board::get_hovered_object();
@@ -281,7 +353,13 @@ class Tangent final : public GeomTool {
   geom::Handle first;
 
 public:
-  Tangent() { usage = "tangents: select point or circle"; }
+  Tangent() {
+    usage = "tangents: select point or circle";
+
+    rl::Image image = rl::gen_image_color(TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    icon = rl::load_texture_from_image(image);
+    rl::unload_image(image);
+  }
 
   void reset() override { reset_handle(first); }
 

@@ -4,8 +4,6 @@
 namespace app::toolbar {
 using ToolInit = ToolPtr (*)();
 
-static constexpr int TOOL_COUNT = 12;
-static constexpr int TOOL_ICON_SIZE = 32;
 static constexpr int TOOL_ICON_BORDER_X = 4;
 static constexpr int TOOL_ICON_BORDER_Y = 4;
 static constexpr std::array<ToolInit, TOOL_COUNT> tool_init = {
@@ -50,14 +48,13 @@ void listen() {
 }
 
 void draw() {
-  static constexpr rl::Color bkg_color = rl::DARK_GRAY;
-
-  rl::draw_rectangle_rec(toolbar.window, bkg_color);
+  rl::draw_rectangle_rec(toolbar.window, rl::DARK_GRAY);
 
   int x = TOOL_ICON_BORDER_X + static_cast<int>(toolbar.window.x);
   const int y = TOOL_ICON_BORDER_Y + static_cast<int>(toolbar.window.y);
   for (int i = 0; i < TOOL_COUNT; i++) {
     rl::draw_rectangle(x, y, TOOL_ICON_SIZE, TOOL_ICON_SIZE, rl::WHITE);
+    rl::draw_texture(toolbar.tools[i]->icon, x, y, rl::WHITE);
     x += TOOL_ICON_SIZE + TOOL_ICON_BORDER_X;
   }
 
